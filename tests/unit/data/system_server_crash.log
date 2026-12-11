@@ -1,0 +1,5 @@
+12-11 12:30:00.100  1532  1560 I PowerManagerService: Going to sleep due to timeout
+12-11 12:30:00.500  1532  1560 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: android.display
+12-11 12:30:00.500  1532  1560 E AndroidRuntime: java.lang.IllegalStateException: Display 0 has no brightness mapping
+12-11 12:30:00.500  1532  1560 E AndroidRuntime: 	at com.android.server.display.DisplayPowerController.updatePowerState(DisplayPowerController.java:1301)
+12-11 12:30:00.640   601   601 E Zygote  : Exit zygote because system server (pid 1532) has died

@@ -1,0 +1,4 @@
+WINDOW MANAGER WINDOWS (dumpsys window windows)
+  Window #12 Window{9c2e1f0 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+  mCurrentFocus=Window{9c2e1f0 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mFocusedApp=ActivityRecord{1b2c3d4 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t5}

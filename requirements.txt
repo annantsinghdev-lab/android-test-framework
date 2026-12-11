@@ -1,0 +1,6 @@
+pytest>=8.0
+pytest-rerunfailures>=14.0
+pytest-cov>=5.0
+coverage>=7.0
+uiautomator2>=3.2
+perfetto>=0.9        # trace_processor Python API (Perfetto trace analysis)

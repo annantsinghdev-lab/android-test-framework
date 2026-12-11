@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.annant.counter'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.annant.counter'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        // The runner that executes Espresso tests on the device
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+
+    buildTypes {
+        debug {
+            // JaCoCo code coverage for on-device (Espresso) and JVM unit tests.
+            // ./gradlew createDebugCoverageReport  -> app/build/reports/coverage/
+            enableAndroidTestCoverage true
+            enableUnitTestCoverage true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        // Disable animations while instrumentation tests run (same reason as the Python suite)
+        animationsDisabled true
+    }
+}
+
+dependencies {
+    // JVM unit tests (run on your computer: ./gradlew test)
+    testImplementation 'junit:junit:4.13.2'
+
+    // On-device instrumentation tests (./gradlew connectedAndroidTest)
+    // Espresso 3.7.0+ is required on Android 16/17: older versions call the hidden
+    // InputManager.getInstance(), which was removed -> NoSuchMethodException in every test.
+    androidTestImplementation 'androidx.test:runner:1.7.0'
+    androidTestImplementation 'androidx.test:rules:1.7.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
+}

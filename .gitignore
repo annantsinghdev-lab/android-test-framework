@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+report.xml
+# Real device logs can contain personal data: never commit them.
+results/
+# Android sample app build output
+sample-app/.gradle/
+sample-app/build/
+sample-app/app/build/
+sample-app/local.properties
+*.perfetto-trace
+
+# downloaded sample traces (scripts/fetch_test_traces.py)
+tests/unit/data/traces/
+*.pftrace
+results*/

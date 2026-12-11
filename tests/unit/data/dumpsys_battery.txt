@@ -1,0 +1,13 @@
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Max charging current: 0
+  status: 2
+  health: 2
+  present: true
+  level: 87
+  scale: 100
+  voltage: 5000
+  temperature: 250
+  technology: Li-ion
