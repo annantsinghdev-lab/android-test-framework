@@ -1,0 +1,95 @@
+# Regression gate: every push / pull request must pass this before merging.
+#
+# Job 1 (unit)   - fast, no device: tests the framework's own logic + coverage.
+# Job 2 (device) - boots an Android emulator on the CI machine, runs the device
+#                  suite (with 1 retry for flaky tests), runs the Espresso tests
+#                  of the sample app, uploads logs, and FAILS the job if any test
+#                  fails on both attempts or performance regresses.
+name: android-regression-gate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Fetch sample Perfetto traces (for the trace-analysis tests)
+        run: python scripts/fetch_test_traces.py
+      - name: Unit tests with coverage
+        run: pytest tests/unit -v --cov=framework --cov-report=term-missing --cov-report=xml --junitxml=unit-report.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-results
+          path: |
+            unit-report.xml
+            coverage.xml
+
+  device:
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Gradle wrapper checksum
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Enable KVM (hardware acceleration for the emulator)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Perf baseline survives between CI runs through the cache.
+      - name: Restore performance baseline
+        uses: actions/cache/restore@v4
+        with:
+          path: results/perf_history.csv
+          key: perf-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            perf-${{ github.ref_name }}-
+            perf-
+
+      - name: Boot emulator and run device suite
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash scripts/ci_device_tests.sh
+
+      - name: Save performance baseline
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: results/perf_history.csv
+          key: perf-${{ github.ref_name }}-${{ github.run_id }}
+
+      - name: Upload logs, traces and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: device-results
+          path: results/

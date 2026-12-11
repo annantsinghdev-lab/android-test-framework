@@ -1,0 +1,1 @@
+12-11 14:00:01.000   700   700 I auditd  : type=1400 audit(0.0:51): avc: denied { read } for comm="sensors@2.0-ser" name="iio:device0" dev="sysfs" ino=4021 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=0

@@ -1,0 +1,8 @@
+12-11 10:15:01.120  1532  1532 I ActivityManager: Start proc 4242:com.example.notes/u0a190 for activity
+12-11 10:15:02.441  4242  4242 D NotesActivity: loading note id=7
+12-11 10:15:02.452  4242  4242 E AndroidRuntime: FATAL EXCEPTION: main
+12-11 10:15:02.452  4242  4242 E AndroidRuntime: Process: com.example.notes, PID: 4242
+12-11 10:15:02.452  4242  4242 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.example.notes.Note.getTitle()' on a null object reference
+12-11 10:15:02.452  4242  4242 E AndroidRuntime: 	at com.example.notes.NotesActivity.onCreate(NotesActivity.java:42)
+12-11 10:15:02.452  4242  4242 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8595)
+12-11 10:15:02.470  1532  1600 W ActivityTaskManager:   Force finishing activity com.example.notes/.NotesActivity

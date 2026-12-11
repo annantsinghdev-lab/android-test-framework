@@ -1,0 +1,5 @@
+12-11 11:02:10.001  1532  1580 I ActivityManager: Displayed com.example.gallery/.MainActivity: +480ms
+12-11 11:02:25.300  1532  1590 E ActivityManager: ANR in com.example.gallery (com.example.gallery/.MainActivity)
+12-11 11:02:25.300  1532  1590 E ActivityManager: PID: 5120
+12-11 11:02:25.300  1532  1590 E ActivityManager: Reason: Input dispatching timed out (Waiting to send non-key event because the touched window has not finished processing certain input events that were delivered to it over 500.0ms ago.)
+12-11 11:02:25.300  1532  1590 E ActivityManager: Load: 3.12 / 2.80 / 2.10

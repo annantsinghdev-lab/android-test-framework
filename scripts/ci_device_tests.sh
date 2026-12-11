@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Runs inside the emulator-runner step (the emulator is already booted).
+# The exit code of this script decides whether the CI gate passes.
+set -euo pipefail
+
+adb devices
+mkdir -p results
+
+# 1. Build and install the sample app + its Espresso test APK.
+(cd sample-app && ./gradlew --no-daemon installDebug installDebugAndroidTest)
+
+# 2. Run the device suite.
+#    --reruns 1      : a test that fails then passes is FLAKY -> reported, does not block
+#    --require-device: no device = error (never a silent green build)
+#    Crashes of the Google apps that ship in the image are not ours to fix:
+status=0
+pytest tests/device -v \
+  --require-device \
+  --reruns 1 \
+  --results-dir results \
+  --junitxml results/device-report.xml \
+  --crash-ignore com.google.android.gms,com.google.android.apps.messaging \
+  || status=$?
+
+# 3. Flaky report (informational).
+python -m framework.report --history results/history.json || true
+
+exit $status

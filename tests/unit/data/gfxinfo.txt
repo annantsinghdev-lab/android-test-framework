@@ -1,0 +1,15 @@
+Applications Graphics Acceleration Info:
+Uptime: 1452311 Realtime: 1452311
+
+** Graphics info for pid 3001 [com.android.settings] **
+
+Stats since: 1440998123456ns
+Total frames rendered: 412
+Janky frames: 37 (8.98%)
+Janky frames (legacy): 51 (12.38%)
+50th percentile: 6ms
+90th percentile: 13ms
+95th percentile: 19ms
+99th percentile: 42ms
+Number Missed Vsync: 3
+Number High input latency: 12

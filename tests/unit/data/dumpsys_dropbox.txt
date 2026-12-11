@@ -1,0 +1,39 @@
+Drop box contents: 4 entries
+Max entries: 1000
+Searching for: 2026-12-11
+
+========================================
+2026-12-11 09:58:11 data_app_crash (text, 812 bytes)
+Process: com.example.old
+PID: 1111
+Flags: 0x38c8be44
+
+java.lang.RuntimeException: an old crash from before the test started
+	at com.example.old.Main.onCreate(Main.java:10)
+
+========================================
+2026-12-11 10:15:02 data_app_crash (text, 1520 bytes)
+Process: com.annant.counter
+PID: 4321
+UID: 10190
+Flags: 0x38c8be44
+Package: com.annant.counter v1 (1.0)
+Foreground: Yes
+Build: google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A2/16418371:user/release-keys
+
+java.lang.IllegalStateException: counter overflow
+	at com.annant.counter.Counter.increment(Counter.java:21)
+	at com.annant.counter.MainActivity.onClick(MainActivity.java:33)
+
+========================================
+2026-12-11 10:15:40 SYSTEM_TOMBSTONE_PROTO_WITH_HEADERS (compressed data, 4096 bytes)
+Build: google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A2/16418371:user/release-keys
+<binary data>/vendor/bin/hw/android.hardware.audio.service.ranchu<binary data>SIGABRT
+
+========================================
+2026-12-11 10:16:40 system_server_watchdog (text, 900 bytes)
+Process: system_server
+Subject: Blocked in handler on foreground thread (android.fg)
+Build: google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A2/16418371:user/release-keys
+
+"android.fg" prio=5 tid=16 Blocked

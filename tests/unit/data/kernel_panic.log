@@ -1,0 +1,4 @@
+[  812.120034] binder: 1532:1560 transaction failed 29189/-22
+[  812.500120] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000008
+[  812.500210] Internal error: Oops: 96000005 [#1] PREEMPT SMP
+[  812.500300] Kernel panic - not syncing: Fatal exception

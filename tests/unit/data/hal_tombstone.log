@@ -1,0 +1,10 @@
+12-11 13:45:10.010   812   830 I CamProvider@2.4-impl: Opening camera 0
+12-11 13:45:10.220   812   830 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 830 (HwBinder:812_1), pid 812 (android.hardware.camera.provider@2.4-service_64)
+12-11 13:45:10.400  9001  9001 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-11 13:45:10.400  9001  9001 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64x:14/UE1A.230829.036/10840234:userdebug/dev-keys'
+12-11 13:45:10.401  9001  9001 F DEBUG   : pid: 812, tid: 830, name: HwBinder:812_1  >>> /vendor/bin/hw/android.hardware.camera.provider@2.4-service_64 <<<
+12-11 13:45:10.401  9001  9001 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000
+12-11 13:45:10.900  1532  1600 E CameraService: Camera provider 'legacy/0' has died
+12-11 13:45:11.002  1532  1532 E AndroidRuntime: FATAL EXCEPTION: main
+12-11 13:45:11.002  1532  1532 E AndroidRuntime: Process: com.android.camera2, PID: 7310
+12-11 13:45:11.002  1532  1532 E AndroidRuntime: java.lang.RuntimeException: Fail to connect to camera service

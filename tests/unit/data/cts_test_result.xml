@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no' ?>
+<Result start="1765440000000" end="1765440300000" suite_name="CTS" suite_version="14_r3" devices="emulator-5554">
+  <Build build_fingerprint="google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.036/10840234:userdebug/dev-keys" build_model="sdk_gphone64_x86_64" />
+  <Summary pass="5" failed="1" modules_done="1" modules_total="1" />
+  <Module name="CtsGestureTestCases" abi="x86_64" runtime="12034" done="true" pass="5" total_tests="6">
+    <TestCase name="android.gesture.cts.GestureTest">
+      <Test result="pass" name="testGetStrokes" />
+      <Test result="pass" name="testGetStrokesCount" />
+      <Test result="fail" name="testGetBoundingBox">
+        <Failure message="java.lang.AssertionError: expected:&lt;1.0&gt; but was:&lt;2.0&gt;">
+          <StackTrace>java.lang.AssertionError: expected:&lt;1.0&gt; but was:&lt;2.0&gt;
+	at android.gesture.cts.GestureComparator.assertGestureEquals(GestureComparator.java:44)</StackTrace>
+        </Failure>
+      </Test>
+    </TestCase>
+    <TestCase name="android.gesture.cts.GestureStrokeTest">
+      <Test result="pass" name="testGetPath" />
+      <Test result="pass" name="testClone" />
+      <Test result="pass" name="testToPath" />
+    </TestCase>
+  </Module>
+</Result>
