@@ -7,7 +7,18 @@ adb devices
 mkdir -p results
 
 # 1. Build and install the sample app + its Espresso test APK.
-(cd sample-app && ./gradlew --no-daemon installDebug installDebugAndroidTest)
+#    Maven Central sometimes answers 429 (rate limit) on shared CI machines, so
+#    try up to 3 times before failing.
+for attempt in 1 2 3; do
+  if (cd sample-app && ./gradlew --no-daemon installDebug installDebugAndroidTest); then
+    break
+  fi
+  if [ "$attempt" -eq 3 ]; then
+    echo "Sample app build failed 3 times" >&2
+    exit 1
+  fi
+  sleep $((attempt * 30))
+done
 
 # 2. Run the device suite.
 #    --reruns 1      : a test that fails then passes is FLAKY -> reported, does not block

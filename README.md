@@ -1,8 +1,8 @@
 # Android Test Automation Framework
 
-A pytest-based framework that drives Android devices and emulators over ADB. It tests system flows, triages failures to the right layer (app, framework, HAL, kernel), tracks boot time and jank per build against a baseline, flags flaky tests, and gates builds in CI.
+[![CI](https://github.com/annantsinghdev-lab/android-test-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/annantsinghdev-lab/android-test-framework/actions/workflows/ci.yml)
 
-> **New to all of this?** Read [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md). It explains every concept and every file from scratch, step by step.
+A pytest-based framework that drives Android devices and emulators over ADB. It tests system flows, triages failures to the right layer (app, framework, HAL, kernel), tracks boot time and jank per build against a baseline, flags flaky tests, and gates builds in CI.
 
 ## What it does
 
@@ -79,22 +79,34 @@ android-test-framework/
 ├── sample-app/                # Java app + Espresso + JaCoCo (Level 2)
 ├── scripts/                   # CI device script, git bisect demo, sample-trace fetcher
 ├── .github/workflows/ci.yml   # regression gate
-├── docs/PROJECT_GUIDE.md      # the full from-scratch explanation
 └── results/                   # created at run time, git-ignored (logs can hold personal data)
 ```
 
-## Status
+## Test results
 
-| Item | Status |
+From a GitHub Actions run on an Android 14 (API 34) emulator:
+
+| Suite | Result |
 |---|---|
-| Unit suite (92 tests, fake adb + 2 real public Perfetto traces) | Passing |
-| Device suite against a scripted fake adb | Passing (fixtures, logs, evidence, triage, crash check, history) |
-| Device suite on a real emulator | 17 passed, 6 skipped on Android 17 emulator (before the toggle / Perfetto / dropbox additions). Re-run to confirm the new tests |
-| UI Automator toggles, Perfetto jank + boot trace, dropbox triage | Unit-tested and checked on real public traces; run on your emulator to confirm |
-| Espresso app build + run | Needs the Android SDK: `cd sample-app && ./gradlew connectedAndroidTest` |
-| CTS module run | Needs the CTS package download (about 1 GB) |
-| CI emulator job | Runs when the repo is pushed to GitHub |
+| Unit tests (fake adb and 2 public Perfetto traces) | 92 passed, 78% coverage of `framework/` |
+| Device tests on the emulator | 21 passed, 4 skipped, 0 flaky |
 
-### Sample output
+The device run covers smoke checks, battery, Wi-Fi, airplane mode and Bluetooth, the Settings switches through UI Automator, jank from both `gfxinfo` and Perfetto, and the Espresso suite. The 4 skipped tests are opt-in: three deliberate failures that demonstrate triage, and the boot-time test, which reboots the device.
 
-<!-- Paste the end of `pytest tests/device -v --reruns 1` from your emulator here. -->
+```
+tests/device/test_connectivity.py::test_wifi_toggle PASSED
+tests/device/test_connectivity.py::test_airplane_mode_toggle PASSED
+tests/device/test_instrumentation.py::test_espresso_suite PASSED
+tests/device/test_perf.py::test_perfetto_jank_during_scroll PASSED
+tests/device/test_toggles_ui.py::test_wifi_toggle_via_settings_ui PASSED
+tests/device/test_toggles_ui.py::test_bluetooth_toggle_via_settings_ui PASSED
+...
+21 passed, 4 skipped in 95.21s
+No flaky tests detected.
+```
+
+## Limitations
+
+- Jank on a CI emulator is high because it renders in software. Compare builds with each other, not with a real phone.
+- The CTS runner and result triage are unit-tested on sample results, but no full CTS module has been run yet, because it needs a separate download of about 1 GB.
+- Boot-time measurement is not part of CI. Run it with `--run-slow`.

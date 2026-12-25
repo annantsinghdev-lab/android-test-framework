@@ -58,6 +58,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+          cache: gradle
 
       # Perf baseline survives between CI runs through the cache.
       - name: Restore performance baseline
